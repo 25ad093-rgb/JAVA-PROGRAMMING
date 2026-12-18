@@ -1,52 +1,55 @@
 import java.util.Scanner;
 public class gamemethod {
     static Scanner sc = new Scanner(System.in);
-    static String secretWord = "JAVA";
+
     static void displayWelcome() {
-        System.out.println("Welcome to Guessing Word Game!");
-        System.out.println("Guess the secret word.");
-        System.out.println("You have three attempts.");
+        System.out.println("Welcome to Rock Paper Scissors Game!");
+        System.out.println("1. Rock");
+        System.out.println("2. Paper");
+        System.out.println("3. Scissors");
     }
-    static boolean checkGuess(String guess) {
-        if (guess.equalsIgnoreCase(secretWord)) {
-            return true;
-        } else {
-            return false;
+
+    static void checkWinner(int user, int computer) {
+
+        if (user == computer) {
+            System.out.println("Match Draw!");
+        }
+        else if (user == 1 && computer == 3) {
+            System.out.println("You Win!");
+        }
+        else if (user == 2 && computer == 1) {
+            System.out.println("You Win!");
+        }
+        else if (user == 3 && computer == 2) {
+            System.out.println("You Win!");
+        }
+        else {
+            System.out.println("Computer Wins!");
         }
     }
-    static void displayHint(int attempt) {
-        if (attempt == 1) {
-            System.out.println("Hint 1: It's a programming language.");
-        } else if (attempt == 2) {
-            System.out.println("Hint 2: It has 4 letters.");
-        } else if (attempt == 3) {
-            System.out.println("Hint 3: First letter is J.");
-        }
-    }
+
     static void startGame() {
-        int attempts = 3;
-        boolean won = false;
-        for (int i = 1; i <= attempts; i++) {
-            displayHint(i);
-            System.out.println("Enter your guess:");
-            String guess = sc.nextLine();
-            if (checkGuess(guess)) {
-                System.out.println("YOU WON!");
-                won = true;
-                break;
-            } else {
-                System.out.println("Wrong guess!");
-                System.out.println("Attempts remaining: " + (attempts - i));
-            }
+
+        System.out.print("Enter your choice: ");
+        int user = sc.nextInt();
+
+        if (user < 1 || user > 3) {
+            System.out.println("Invalid Choice!");
+            return;
         }
-        if (!won) {
-            System.out.println("GAME OVER!");
-            System.out.println("Secret word: " + secretWord);
-        }
-    }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+
+        int computer = (int)(Math.random() * 3) + 1;
+
+        System.out.println("Your choice: " + user);
+        System.out.println("Computer choice: " + computer);
+
+        checkWinner(user, computer);
+    }
+
     public static void main(String[] args) {
+
         displayWelcome();
         startGame();
+
     }
 }
-
