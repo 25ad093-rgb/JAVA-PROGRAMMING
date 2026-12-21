@@ -1,15 +1,16 @@
-public class Student{
+class Student {
     String name;
-    static void changeName(Student s){
-        s.name = "xyz";
+    int age;
+    Student(){
+        name = "AJAY";
+        age = 99;
     }
-    public static void main(String[]args){
-        Student s1 = new Student();
-        s1.name = "ABC";
-        System.out.println("before :" + s1.name);
-        changeName(s1);
-        System.out.println("after :" + s1.name);
+    void display(){
+        System.out.println(name);
+        System.out.println(age);
     }
 }
-
-
+public static void main(String[]args){
+    Student s1 = new Student();
+    s1.display();
+}
