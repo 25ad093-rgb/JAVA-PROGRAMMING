@@ -1,17 +1,24 @@
-class people {
-    private int marks = 90;
-    public void displayMarks() {
-        System.out.println("Student mark: " + marks);
+class Employee{
+    String name = "THILAGA";
+    String id = "E001";
+    double salary = 12000.00;
+    void displayDetails(){
+        System.out.println(name);
+        System.out.println(id);
+        System.out.println(salary);
     }
 }
+class Manager extends Employee{
 
-public class Main2 {
-    public static void main(String[] args) {
+}
+class Worker extends Employee{
 
-        people p1 = new people();
-
-        // p1.marks = 123;
-
-        p1.displayMarks();
+}
+public class Main2{
+    public static void main(String[]args){
+        Manager s = new Manager();
+        Worker t = new Worker();
+        s.displayDetails();
+        t.displayDetails();
     }
 }

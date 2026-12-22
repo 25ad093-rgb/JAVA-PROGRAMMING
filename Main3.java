@@ -1,30 +1,33 @@
 class Student {
-    String name;
-    int rollNo;
-    int mark;
+    String name = "ABC";
+    String course = "AIDS";
+    int marks = 99;
 
-    // Constructor
-    Student(String name, int rollNo, int mark) {
-        this.name = name;
-        this.rollNo = rollNo;
-        this.mark = mark;
-    }
-
-    // Method to display details
-    void display() {
+    void displayName() {
         System.out.println("Student Name: " + name);
-        System.out.println("Roll Number: " + rollNo);
-        System.out.println("Mark: " + mark);
+    }
+}
+
+class Course extends Student {
+    void displayCourse() {
+        System.out.println("Course: " + course);
+    }
+}
+
+class Mark extends Course {
+    void displayMark() {
+        System.out.println("Marks: " + marks);
     }
 }
 
 public class Main3{
     public static void main(String[] args) {
 
-        // Creating object using constructor
-        Student s1 = new Student("Arun", 101, 95);
+        Mark m = new Mark();
 
-        // Calling method
-        s1.display();
+        m.displayName();
+        m.displayCourse();
+        m.displayMark();
     }
 }
+

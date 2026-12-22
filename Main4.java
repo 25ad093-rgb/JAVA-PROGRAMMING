@@ -1,28 +1,27 @@
-class Employee {
-    String name;
-    int empId;
-    double salary;
-
-    // Constructor
-    Employee(String name, int empId, double salary) {
-        this.name = name;
-        this.empId = empId;
-        this.salary = salary;
+class Animal {
+    void eat() {
+        System.out.println("Animals can eat");
     }
-    // Method to display employee details
-    void display() {
-        System.out.println("Employee Name: " + name);
-        System.out.println("Employee ID: " + empId);
-        System.out.println("Employee Salary: " + salary);
+}
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog can bark");
+    }
+}
+class Cat extends Animal {
+    void meow() {
+        System.out.println("Cat can meow");
     }
 }
 public class Main4{
     public static void main(String[] args) {
 
-        // Creating object using constructor
-        Employee e1 = new Employee("Arun", 101, 25000);
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
 
-        // Calling method
-        e1.display();
+        Cat c = new Cat();
+        c.eat();
+        c.meow();
     }
 }

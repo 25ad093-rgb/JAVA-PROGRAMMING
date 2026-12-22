@@ -1,34 +1,34 @@
-class Accountbalance{
-    private double balance;
-    // Deposit method
-    public void deposit(double amount) {
-        if (amount > 0) {
-            balance = balance + amount;
-            System.out.println("Amount deposited: " + amount);
-        } else {
-            System.out.println("Invalid deposit amount");
-        }
-    }
-    // Withdraw method
-    public void withdraw(double amount) {
-        if (amount > 0 && amount <= balance) {
-            balance = balance - amount;
-            System.out.println("Amount withdrawn: " + amount);
-        } else {
-            System.out.println("Insufficient amount");
-        }
-    }
-    // Display balance method
-    public void displayBalance() {
-        System.out.println("Current Balance: " + balance);
+
+class Animal {
+    void eat() {
+        System.out.println("Animals can eat");
     }
 }
-class Main1{
+
+// Child class 1
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog can bark");
+    }
+}
+
+// Child class 2
+class Cat extends Animal {
+    void meow() {
+        System.out.println("Cat can meow");
+    }
+}
+
 // Main class
+public class Main1{
     public static void main(String[] args) {
-        Accountbalance b1 = new Accountbalance();
-        b1.deposit(5000);
-        b1.withdraw(2000);
-        b1.displayBalance();
+
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
+
+        Cat c = new Cat();
+        c.eat();
+        c.meow();
     }
 }
