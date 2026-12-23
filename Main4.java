@@ -1,27 +1,27 @@
-class Animal {
-    void eat() {
-        System.out.println("Animals can eat");
+class Calculator{
+    int add(int a,int b){
+        return a + b;
     }
-}
-class Dog extends Animal {
-    void bark() {
-        System.out.println("Dog can bark");
+    int add(int a,int b,int c){
+        return a + b + c;
     }
-}
-class Cat extends Animal {
-    void meow() {
-        System.out.println("Cat can meow");
+    double add(double a,double b){
+        return a + b;
+    }
+    double add(int a,double b){
+        return a + b;
+    }
+    double add(double b,int a){
+        return b + a;
     }
 }
 public class Main4{
     public static void main(String[] args) {
-
-        Dog d = new Dog();
-        d.eat();
-        d.bark();
-
-        Cat c = new Cat();
-        c.eat();
-        c.meow();
+        Calculator c = new Calculator();
+        System.out.println(c.add(10,20));
+        System.out.println(c.add(33,44,55));
+        System.out.println(c.add(99.0,44.0));
+        System.out.println(c.add(22,44.5));
+        System.out.println(c.add(33.0,66));
     }
 }

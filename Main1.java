@@ -1,34 +1,50 @@
 
-class Animal {
-    void eat() {
-        System.out.println("Animals can eat");
+import java.util.Scanner;
+class Employee {
+    String name;
+    int employeeId;
+    int salary;
+
+    Employee(String name, int employeeId, int salary) {
+        this.name = name;
+        this.employeeId = employeeId;
+        this.salary = salary;
     }
 }
 
-// Child class 1
-class Dog extends Animal {
-    void bark() {
-        System.out.println("Dog can bark");
+class Manager extends Employee {
+    int bonus;
+
+    Manager(String name, int employeeId, int salary, int bonus) {
+        super(name, employeeId, salary);
+        this.bonus = bonus;
+    }
+
+    int calculateTotalSalary() {
+        return salary + bonus;
+    }
+
+    void displayDetails() {
+        System.out.println("Employee Name: " + name);
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Basic Salary: " + salary);
+        System.out.println("Bonus: " + bonus);
+        System.out.println("Total Salary: " + calculateTotalSalary());
     }
 }
 
-// Child class 2
-class Cat extends Animal {
-    void meow() {
-        System.out.println("Cat can meow");
-    }
-}
-
-// Main class
 public class Main1{
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        Dog d = new Dog();
-        d.eat();
-        d.bark();
+        String name = sc.nextLine();
+        int id = sc.nextInt();
+        int salary = sc.nextInt();
+        int bonus = sc.nextInt();
 
-        Cat c = new Cat();
-        c.eat();
-        c.meow();
+        Manager m = new Manager(name, id, salary, bonus);
+        m.displayDetails();
+
+        sc.close();
     }
 }

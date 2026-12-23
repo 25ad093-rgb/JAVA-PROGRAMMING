@@ -1,20 +1,19 @@
-class Parent{
-    void display(){
-        System.out.println("Parent class method");
+class Vehicle2{
+    void start() {
+        System.out.println("Vehicle is starting");
     }
 }
-class Child extends Parent{
-    void display(){
-        System.out.println("Child class method");
-    }
-    void show(){
-    display();
-    super.display();
+
+class Bike extends Vehicle {
+    @Override
+    void start() {
+        System.out.println("Bike is starting with a self-start");
     }
 }
+
 public class Main7{
-    public static void main(String[]args){
-        Child c = new Child();
-        c.show();
+    public static void main(String[] args) {
+        Vehicle2 v = new Bike();
+        v.start();
     }
 }
