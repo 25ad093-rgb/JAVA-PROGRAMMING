@@ -1,9 +1,8 @@
-class Main{
-    void payment(){
-        System.out.println("Payment Processing");
-    }
+public class Main{
     public static void main(String[]args){
-        Main m = new Main();
-        m.payment();
+        int arr [] = {1,2,3,4,5};
+        for(int i = 0 ; i < 5 ; i++){
+            System.out.println(arr[i]);
+        }
     }
 }

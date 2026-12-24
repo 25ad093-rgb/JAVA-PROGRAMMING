@@ -1,35 +1,48 @@
-class Vehicle1{
-    void start() {
-        System.out.println("Vehicles make sounds");
+import java.util.Scanner;
+
+abstract class Employee {
+    String name;
+
+    void work() {
+        System.out.println("Employee is Working");
+    }
+
+    abstract void salary();
+}
+
+class Manager extends Employee {
+    void salary() {
+        System.out.println("Salary: 50000");
     }
 }
-class Car extends Vehicle1{
-    @Override
-    void start() {
-        System.out.println("Car honks");
+
+class Developer extends Employee {
+    void salary() {
+        System.out.println("Salary: 40000");
     }
 }
-class Bike extends Vehicle1{
-    @Override
-    void start() {
-        System.out.println("Bike makes a vroom sound");
-    }
-}
-class Bus extends Vehicle1{
-    @Override
-    void start() {
-        System.out.println("Bus honks");
-    }
-}
-public class Main9 {
+
+public class Main9{
     public static void main(String[] args) {
-        Vehicle1 v =  new Vehicle1();
-        v.start();
-        Car c = new Car();
-        c.start();
-        Bike b = new Bike();
-        b.start();
-        Bus s = new Bus();
-        s.start();
+
+        Scanner sc = new Scanner(System.in);
+
+        Employee e;
+
+        e = new Manager();
+        e.name = "Arun";
+        System.out.println("Employee Name: " + e.name);
+        e.work();
+        e.salary();
+
+        System.out.println();
+
+        e = new Developer();
+        e.name = "Kumar";
+        System.out.println("Employee Name: " + e.name);
+        e.work();
+        e.salary();
+
+        System.out.println();
     }
 }
