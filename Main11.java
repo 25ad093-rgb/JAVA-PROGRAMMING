@@ -1,22 +1,22 @@
-interface Student {
-    void studying();
-}
-interface Employee {
-    void working();
-}
-class Person implements Student, Employee {
-    public void studying() {
-        System.out.println("Person is Studying");
+import java.util.Scanner;
+public class Main11{
+    static void checkage(int age) throws Exception{
+        if(age < 18){
+            throw new Exception("Not Eligibile");
+        }
+        System.out.println("Eligibile For Voting");
     }
-    public void working() {
-        System.out.println("Person is Working");
-    }
-}
-public class Main11 {
-    public static void main(String[] args) {
-        Person p = new Person();
-        p.studying();
-        p.working();
+    public static void main(String[]args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Your Age :");
+        int age = sc.nextInt();
+        try{
+            checkage(age);
+        }
+        catch(Exception e){
+            System.out.println("Error");
+        }
+        sc.close();
     }
 }
 

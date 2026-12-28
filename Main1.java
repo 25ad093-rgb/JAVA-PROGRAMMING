@@ -1,15 +1,13 @@
-import java.util.Scanner;
-public class Main1{
+public class Main1 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int arr[] = {1,2,3,4,5};
-        int sum =0;
-        System.out.println("Enter 5 numbers:");
-        for( int i = 0 ; i < 5 ; i++){
-            arr[i] = sc.nextInt();
-            sum = sum +arr[i];
+        int a = 10;
+        int b = 0;
+        try {
+            int result = a / b;
+            System.out.println(result);
+        } 
+        catch (ArithmeticException e) {
+            System.out.println("Not Divisible By Zero");
         }
-        System.out.println("Sum:" +sum);
-        sc.close();
     }
 }

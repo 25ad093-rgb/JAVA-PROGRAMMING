@@ -1,52 +1,27 @@
-abstract class Payment {
-    double amount;
-    Payment(double amount) {
-        this.amount = 1000;
-    }
-    abstract void makePayment();
-}
-class UPI extends Payment {
-    UPI() {
-        super(2000.00);
-    }
-    @Override
-    void makePayment(){
-        System.out.println("UPI Payment");
-        System.out.println("Paid Amount: " + amount);
-        System.out.println("Payment successful using UPI");
-    }
-}
-class CreditCard extends Payment {
-    CreditCard(){
-        super(3000.80);
-    }
-    @Override
-    void makePayment() {
-        System.out.println("Credit Card Payment");
-        System.out.println("Paid Amount: " + amount);
-        System.out.println("Payment successful using Credit Card");
-    }
-}
-class NetBanking extends Payment {
-    NetBanking() {
-        super(4000.70);
-    }
-    @Override
-    void makePayment(){
-        System.out.println("Net Banking Payment");
-        System.out.println("Paid Amount: " + amount);
-        System.out.println("Payment successful using Net Banking");
+import java.util.Scanner;
+class InvalidAgeException extends Exception{
+    public InvalidAgeException(String message){
+        super(message);
     }
 }
 public class Main14{
-    public static void main(String[] args) {
-        UPI u = new UPI();
-        u.makePayment();
-        System.out.println();
-        CreditCard c = new CreditCard();
-        c.makePayment();
-        System.out.println();
-        NetBanking n = new NetBanking();
-        n.makePayment();
+    static void checkAge(int age) throws InvalidAgeException{
+        if(age < 18){
+            throw new InvalidAgeException("Age must be 18 or greater");
+        }
+        System.out.println("eligible registeration");
+    }
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter age: ");
+        int age = sc.nextInt();
+        try{
+            checkAge(age);
+        }
+        catch(InvalidAgeException e ){
+            System.out.println(e.getMessage());
+        }
+        sc.close();
     }
 }
+

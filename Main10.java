@@ -1,21 +1,16 @@
-interface GPS{
-    void navigate();
-}
-interface MusicPlayer{
-    void playmusic();
-}
-class Car implements GPS,MusicPlayer{
-    public void navigate(){
-        System.out.println("GPS Navigation started");
-    }
-    public void playmusic(){
-        System.out.println("Music is playing");
-    }
-}
+import java.util.Scanner;
 public class Main10{
-    public static void main(String[]args){
-        Car c = new Car();
-        c.navigate();
-        c.playmusic();
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter product quantity: ");
+        int quantity = sc.nextInt();
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than zero");
+        } 
+        else {
+            int totalPrice = quantity * 100;
+            System.out.println("Total Price: Rs " + totalPrice);
+        }
+        sc.close();
     }
 }

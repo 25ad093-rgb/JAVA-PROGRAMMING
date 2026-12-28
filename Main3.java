@@ -1,16 +1,19 @@
-public class Main3{
-    public static void main(String[] args) {
-        int[] arr = {10, 15, 20, 25, 30, 35};
-        int even = 0;
-        int odd = 0;
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i] % 2 == 0) {
-                even++;
-            } else {
-                odd++;
-            }
+public class Main3 {
+    public static void main(String[]args){
+        int[] array = {1,2,3};
+        try {
+            int result = 10 / 0;
+            System.out.println(result);
+        } 
+        catch (ArithmeticException e) {
+            System.out.println("Cannot Divide By Zero");
         }
-        System.out.println("Even numbers count: " + even);
-        System.out.println("Odd numbers count: " + odd);
-    }
+        try {
+            System.out.println(array[1]);   
+        }
+        catch(ArrayIndexOutOfBoundsException e){
+            System.out.println("Array Index Not Found");
+        }
+        System.out.println("Program Completed");
+    } 
 }

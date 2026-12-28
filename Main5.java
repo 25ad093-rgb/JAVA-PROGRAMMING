@@ -1,75 +1,25 @@
-
 import java.util.Scanner;
-
-class Payment {
-    double amount;
-
-    Payment(double amount) {
-        this.amount = amount;
-    }
-
-    void processPayment() {
-    }
-}
-
-class UPIPayment extends Payment {
-    UPIPayment(double amount) {
-        super(amount);
-    }
-
-    void processPayment() {
-        System.out.println("UPI Payment");
-        System.out.println("Amount: " + amount);
-        System.out.println("Payment completed using UPI");
-    }
-}
-
-class CreditCardPayment extends Payment {
-    CreditCardPayment(double amount) {
-        super(amount);
-    }
-
-    void processPayment() {
-        System.out.println("Credit Card Payment");
-        System.out.println("Amount: " + amount);
-        System.out.println("Payment completed using Credit Card");
-    }
-}
-
-class CashPayment extends Payment {
-    CashPayment(double amount) {
-        super(amount);
-    }
-
-    void processPayment() {
-        System.out.println("Cash Payment");
-        System.out.println("Amount: " + amount);
-        System.out.println("Payment completed using Cash");
-    }
-}
-
-public class Main5{
+class Employee {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
-        int n = sc.nextInt();
-
-        for (int i = 0; i < n; i++) {
-            String type = sc.next();
-            double amount = sc.nextDouble();
-
-            Payment p;
-
-            if (type.equalsIgnoreCase("UPI")) {
-                p = new UPIPayment(amount);
-            } else if (type.equalsIgnoreCase("CreditCard")) {
-                p = new CreditCardPayment(amount);
-            } else {
-                p = new CashPayment(amount);
+        try {
+            System.out.print("Enter Employee Name: ");
+            String name = sc.nextLine();
+            try {
+                System.out.print("Enter Basic Salary: ");
+                double basic = sc.nextDouble();
+                System.out.print("Enter Bonus: ");
+                double bonus = sc.nextDouble();
+                double salary = basic + bonus;
+                System.out.println("Employee Name: " + name);
+                System.out.println("Final Salary: " + salary);
+            } 
+            catch (Exception e) {
+                System.out.println("Invalid numeric input!");
             }
-
-            p.processPayment();
-            System.out.println();
+        } catch (Exception e) {
+            System.out.println("Invalid employee details!");
         }
+        sc.close();
     }
 }

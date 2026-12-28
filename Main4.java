@@ -1,18 +1,24 @@
-public class Main4{
+public class Main4 {
     public static void main(String[]args){
-        int a ={1,2,3,4,5};
-        int num = 0;
-        boolean found = false;
+        int totalamount = 5000;
+        int quantity = 0;
+        try {
+            System.out.println("Order Process Started");
+            try {
+                int priceperitem = totalamount / quantity ;
+                System.out.println("Price Per Item :" + priceperitem);
+            } 
+            
+            catch (ArithmeticException e) {
+                System.out.println("Quantity Cannot Be Zero");
+            }
+            System.out.println("Order Details Checked");
+            int[] orderids = {1,2,3,4};
+            System.out.println("Order ID :" + orderids[3]);
+        }
+        catch(Exception e){
+            System.out.println("Error : Unable To Process The Order");
+        } 
+        System.out.println("Application Completed");
     }
-}
-for( int i = 0;i <a.length; i++){
-    if(arr[i] == num){
-        found = true;
-    }
-}
-if(found){
-    System.out.println("Found");
-}
-else{
-    System.out.println("Not Found");
 }
