@@ -1,19 +1,31 @@
-public class Main3 {
+import java.util.*;
+import java.util.Scanner;
+public class Main3{
     public static void main(String[]args){
-        int[] array = {1,2,3};
-        try {
-            int result = 10 / 0;
-            System.out.println(result);
-        } 
-        catch (ArithmeticException e) {
-            System.out.println("Cannot Divide By Zero");
+        Scanner sc = new Scanner(System.in);
+        String input = sc.nextLine();
+        String[] numbers = input.split(" ");
+        ArrayList<Integer> validNumbers = new ArrayList<>();
+        boolean hasInvalidInputs = false;
+        for(String num : numbers){
+            try{
+                validNumbers.add(Integer.parseInt(num));
+            }
+            catch(NumberFormatException e){
+                hasInvalidInputs = true;
+            }
         }
-        try {
-            System.out.println(array[1]);   
+        if(validNumbers.isEmpty()){
+            System.out.println("No valid integers to calculate average");
         }
-        catch(ArrayIndexOutOfBoundsException e){
-            System.out.println("Array Index Not Found");
+        else{
+            double sum = 0;
+            for( int number : validNumbers){
+                sum += number;
+            }
+            double average = sum / validNumbers.size();
+            System.out.println("Average :" + average);
         }
-        System.out.println("Program Completed");
-    } 
+        sc.close();
+    }
 }

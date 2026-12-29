@@ -1,13 +1,10 @@
-public class Main2{
+import java.util.*;
+public class Main2 {
     public static void main(String[] args) {
-        int a = 10;
-        int b = 0;
-        try {
-            int result = a / b;
-            System.out.println(result); 
-        }
-        catch(ArithmeticException e){
-            System.out.println("Cannot Be Divisible By Zero");
-        }
+        ArrayList<String> city = new ArrayList<>();
+        city.add("CBE");
+        city.add("Sathy");
+        System.out.println("City Name :" + city);
+        System.out.println("Total Cities :" + city.size());
     }
 }
