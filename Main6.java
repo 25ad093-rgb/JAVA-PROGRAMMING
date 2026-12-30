@@ -1,15 +1,21 @@
+import java.util.ArrayList;
+import java.util.Collections;
+
 public class Main6 {
     public static void main(String[] args) {
-        int age = 10;
-        try{
-            if(age < 18){
-                throw new ArithmeticException("Not Eligible To Vote");
-            }
-            System.out.println("Eligible To Vote");
-        }
-        catch(ArithmeticException e){
-            System.out.println(e.getMessage());
-        }
-        System.out.println("Program Completed");
+        ArrayList<Integer> marks = new ArrayList<>();
+        marks.add(100);
+        marks.add(90);
+        marks.add(110);
+        marks.add(120);
+        marks.add(30);
+        
+        Collection s.sort(marks);
+        System.out.println("Ascending Order :");
+        System.out.println(marks);
+
+        Collections.sort(marks, Collections.reverseOrder());
+        System.out.println("Descending Order :");
+        System.out.println(marks);
     }
 }

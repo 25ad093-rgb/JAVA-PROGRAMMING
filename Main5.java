@@ -1,25 +1,25 @@
-import java.util.Scanner;
-class Employee {
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+public class Main5 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        try {
-            System.out.print("Enter Employee Name: ");
-            String name = sc.nextLine();
-            try {
-                System.out.print("Enter Basic Salary: ");
-                double basic = sc.nextDouble();
-                System.out.print("Enter Bonus: ");
-                double bonus = sc.nextDouble();
-                double salary = basic + bonus;
-                System.out.println("Employee Name: " + name);
-                System.out.println("Final Salary: " + salary);
-            } 
-            catch (Exception e) {
-                System.out.println("Invalid numeric input!");
-            }
-        } catch (Exception e) {
-            System.out.println("Invalid employee details!");
+
+        ArrayList<String> subject = new ArrayList<>();
+
+        subject.add("Math");
+        subject.add("Social Science");
+        subject.add("Tamil");
+        subject.add("English");
+
+        System.out.println("Subjects: " + subject);
+        ListIterator<String> it = subject.listIterator();
+        System.out.println("Next:");
+        while (it.hasNext()) {
+            System.out.println(it.next());
         }
-        sc.close();
+        System.out.println("Previous:");
+        while (it.hasPrevious()) {
+            System.out.println(it.previous());
+        }
     }
 }

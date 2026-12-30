@@ -1,23 +1,21 @@
-import java.util.Scanner;
+import java.util.LinkedHashSet;
 public class Main13{
-    static void divide(int a, int b) throws ArithmeticException {
-        if (b == 0) {
-            throw new ArithmeticException("Cannot divide by zero");
-        }
-        System.out.println("Result: " + (a / b));
-    }
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter first number: ");
-        int a = sc.nextInt();
-        System.out.println("Enter second number: ");
-        int b = sc.nextInt();
-        try {
-            divide(a, b);
+        LinkedHashSet <String> course = new LinkedHashSet<>();
+        course.add("AIDS");
+        course.add("CYBER");
+        course.add("IT");
+        course.add("CYBER");
+        course.add("CSBS");
+        course.add(null);
+        course.add(null);
+        System.out.println("Course :" + course);
+        System.out.println(course.contains("IT"));
+        System.out.println(course.remove("CYBER"));
+        if(course.contains("AIDS")){
+            course.remove("AIDS");
         }
-        catch (ArithmeticException e) {
-            System.out.println(e.getMessage());
-        }
-        sc.close();
+        System.out.println("Course After Modified :" + course);
+        System.out.println("Total Size Of The Course :" + course.size());
     }
 }

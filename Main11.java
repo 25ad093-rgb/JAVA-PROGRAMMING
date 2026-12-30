@@ -1,22 +1,14 @@
-import java.util.Scanner;
+import java.util.HashSet;
 public class Main11{
-    static void checkage(int age) throws Exception{
-        if(age < 18){
-            throw new Exception("Not Eligibile");
-        }
-        System.out.println("Eligibile For Voting");
-    }
-    public static void main(String[]args){
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter Your Age :");
-        int age = sc.nextInt();
-        try{
-            checkage(age);
-        }
-        catch(Exception e){
-            System.out.println("Error");
-        }
-        sc.close();
+    public static void main(String[] args) {
+        HashSet<Integer> number = new HashSet<>();
+        number.add(10);
+        number.add(20);
+        number.add(30);
+        number.add(40);
+        number.add(50);
+        number.add(10);
+        System.out.println(number);
+        System.out.println(number.size());
     }
 }
-
